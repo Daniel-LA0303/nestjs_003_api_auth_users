@@ -4,6 +4,9 @@ import { AppService } from './app.service';
 import { ProductModule } from './product/product.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
+import { UserModule } from './user/user.module';
+import { RolModule } from './rol/rol.module';
 
 
 
@@ -30,7 +33,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     }),
 
 
-  ProductModule],
+  ProductModule,
+
+
+  AuthModule,
+
+
+  UserModule,
+
+
+  RolModule],
   controllers: [AppController],
   providers: [AppService],
 })
