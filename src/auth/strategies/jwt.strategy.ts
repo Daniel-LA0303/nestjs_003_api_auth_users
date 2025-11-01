@@ -24,13 +24,20 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     }
 
     async validate(payload: PayloadInterface) {
+
+        console.log(' 1. validate() llamado por Passport automáticamente');
+        console.log(' 2. Payload recibido:', payload);
+
         const { username, email } = payload;
         const usuario = await this.authRepository.findOne({ where: [{ username: username }, { email: email }] });
-        
+        console.log(' 3. Buscando usuario en BD...');
+
         if (!usuario) {
+            console.log('4. Usuario no encontrado en BD');
             throw new UnauthorizedException(new MessageDto('Credentials are incorrect'));
         }
-        
+
+        console.log('5. Usuario válido, retornando payload');
         return payload;  // Retorna el payload si el usuario es válido
     }
 }
