@@ -19,10 +19,10 @@ import { RolModule } from './rol/rol.module';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        type: 'mysql',
+        type: 'postgres',
         host: configService.get<string>('DB_HOST', 'localhost'),
-        port: +configService.get<number>('DB_PORT', 3306),
-        username: configService.get<string>('DB_USER', 'root'),
+        port: +configService.get<number>('DB_PORT', 5432),
+        username: configService.get<string>('DB_USER', 'postgres'),
         password: configService.get<string>('DB_PASSWORD', '1234'),
         database: configService.get<string>('DB_DATABASE', 'nestjs_001_product'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
